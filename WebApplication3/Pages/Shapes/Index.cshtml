@@ -1,0 +1,84 @@
+﻿@page
+@model WebApplication3.Pages.Shapes.IndexModel
+@{
+    ViewData["Title"] = "Shapes";
+    var isAdmin = User?.IsInRole("Admin") == true;
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<hr />
+
+<section>
+    <h2>Upload Extra Shape (SVG / GeoJSON)</h2>
+    <form id="shapeForm" enctype="multipart/form-data">
+        <div class="mb-2">
+            <label for="shapeName" class="form-label">Name</label>
+            <input id="shapeName" name="name" type="text" class="form-control" maxlength="120" required />
+        </div>
+        <div class="mb-2">
+            <label for="shapeFile" class="form-label">File (.svg or .geojson)</label>
+            <input id="shapeFile" name="file" type="file" class="form-control" accept=".svg,.geojson,.json" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Upload Shape</button>
+    </form>
+
+    <pre id="result" class="mt-3"></pre>
+    <img id="preview" class="img-thumbnail mt-2" style="max-width: 300px; display: none;" alt="Uploaded shape preview" />
+    <section class="mt-4">
+
+        <h3>Random Shape Generator</h3>
+        <div class="d-flex flex-wrap gap-2 align-items-end mb-2">
+            <div>
+                <label for="genType" class="form-label mb-1">Type</label>
+                <select id="genType" class="form-select form-select-sm">
+                    <option value="polygon">Polygon</option>
+                    <option value="star">Star</option>
+                    <option value="blob">Smooth Blob</option>
+                </select>
+            </div>
+            <div>
+                <label for="genPoints" class="form-label mb-1">Points / Sides</label>
+                <input id="genPoints" type="number" class="form-control form-control-sm" min="3" max="40" value="8" style="width: 90px;" />
+            </div>
+            <div>
+                <label for="genColor" class="form-label mb-1">Fill Color</label>
+                <input id="genColor" type="color" class="form-control form-control-color form-control-sm" value="#2563eb" />
+            </div>
+            <div>
+                <label for="genStroke" class="form-label mb-1">Stroke</label>
+                <input id="genStroke" type="color" class="form-control form-control-color form-control-sm" value="#111827" />
+            </div>
+            <button id="genBtn" type="button" class="btn btn-sm btn-primary">Generate</button>
+            <button id="genDownloadBtn" type="button" class="btn btn-sm btn-outline-secondary" disabled>Export SVG</button>
+            <button id="genUploadBtn" type="button" class="btn btn-sm btn-success" disabled>Upload to Gallery</button>
+        </div>
+
+        <div id="genPreview" class="shape-only" style="width: 180px; height: 180px;"></div>
+        <div id="genStatus" class="form-text"></div>
+    </section>
+    <h3 class="mt-4">Uploaded Shapes</h3>
+    <table id="shapesTable" class="table table-bordered table-sm" data-is-admin="@isAdmin.ToString().ToLowerInvariant()">
+        <thead>
+            <tr>
+                <th>Preview</th>
+                <th>Name</th>
+                <th>Format</th>
+                <th>Size</th>
+                <th>Raw</th>
+                <th>Views</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="shapesBody">
+            <tr><td colspan="7">Loading...</td></tr>
+        </tbody>
+    </table>
+</section>
+@section Scripts {
+    <script src="~/js/shapes.js" asp-append-version="true"></script>
+    <script src="~/js/shape-generator.js" asp-append-version="true"></script>
+}
