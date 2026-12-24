@@ -1,9 +1,0 @@
-@'
-bin/
-obj/
-.vs/
-*.user
-*.suo
-App_Data/
-publish/
-'@ | Out-File -FilePath .gitignore -Encoding utf8
