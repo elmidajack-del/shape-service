@@ -1,0 +1,5 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/App_Data/*.db*
